@@ -6,6 +6,8 @@ function Home() {
 
     const navigate = useNavigate();
 
+    const [roomId, setRoomId] = useState("");
+
     const [loading, setLoading] = useState(false);
 
 
@@ -39,6 +41,21 @@ function Home() {
             setLoading(false);
 
         }
+
+    }
+
+
+    function joinMeeting() {
+
+        if (!roomId.trim()) {
+
+            alert("Please enter a meeting ID");
+
+            return;
+
+        }
+
+        navigate(`/room/${roomId.trim()}`);
 
     }
 
@@ -98,6 +115,26 @@ function Home() {
 
                         </button>
 
+
+                        <div className="join-section">
+
+                            <input
+                                type="text"
+                                placeholder="Enter meeting ID"
+                                value={roomId}
+                                onChange={(e) =>
+                                    setRoomId(e.target.value)
+                                }
+                            />
+
+                            <button
+                                className="join-button"
+                                onClick={joinMeeting}
+                            >
+                                Join
+                            </button>
+
+                        </div>
 
                     </div>
 
