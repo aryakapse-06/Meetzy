@@ -53,3 +53,53 @@ def health():
     return{
         "status":"running"
     }
+
+#Websocket signaling
+
+@app.websocket("/ws/{room_id}")
+async def websocket_endpoint(
+    websocket: WebSocket,
+    room_id: str
+):
+
+    connected = await manager.connect(room_id, websocket)
+
+    if not connected:
+        return
+
+    try:
+
+        while True:
+
+            data = await websocket.receive_json()
+
+            message_type = data.get("type")
+
+            if message_type in [
+                "offer",
+                "answer",
+                "ice-candidate"
+            ]:
+
+                await manager.send_signal(
+                    room_id,
+                    websocket,
+                    data
+                )
+
+    except WebSocketDisconnect:
+
+        await manager.disconnect(
+            room_id,
+            websocket
+        )
+
+    except Exception as error:
+
+        print("WebSocket error:", error)
+
+        await manager.disconnect(
+            room_id,
+            websocket
+        )
+
