@@ -54,20 +54,19 @@ class ConnectionManager:
             except Exception:
                 pass
 
-            if len(participants) == 0:
-                del self.rooms[room_id]
+        if len(participants) == 0:
+            del self.rooms[room_id]
 
-        async def send_signal(
-                self,
-                room_id:str,
-                sender:WebSocket,
-                message:dict
-        ):
-            if room_id not in self.rooms:
-                return
-            for participant in self.rooms[room_id]:
+    async def send_signal(
+            self,
+            room_id:str,
+            sender:WebSocket,
+            message:dict
+    ):
+        if room_id not in self.rooms:
+            return
+        for participant in self.rooms[room_id]:
 
-                if participant != sender:
-                    await participant.send_json(message)
+            if participant != sender:
+                await participant.send_json(message)
 manager = ConnectionManager()
-    
