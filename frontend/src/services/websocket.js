@@ -1,4 +1,4 @@
-const BACKEND_URL = "ws://localhost:8000";
+const BACKEND_URL = window.location.origin.replace(/^http/, "ws");
 
 export function connectWebSocket(roomId) {
 

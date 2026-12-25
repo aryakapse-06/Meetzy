@@ -1,4 +1,7 @@
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from pathlib import Path
+from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from connection_manager import manager
 from uuid import uuid4
@@ -24,26 +27,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-#Home route
+dist = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
+@app.get("/room/{room_id}", include_in_schema=False)
 def home():
-
-    return{
-        "message":"Welcome to Meetzy API"
-    }
+    if not (dist / "index.html").is_file():
+        return {"message": "Run npm run build in frontend to serve Meetzy."}
+    return FileResponse(dist / "index.html", headers={"Cache-Control": "no-cache"})
 
 #Create meeting
 
 @app.post("/api/rooms")
-def create_room():
+def create_room(request: Request):
 
     room_id = str(uuid4())[:8]
 
     return {
         "message":"Meeting created successfully",
         "room_id":room_id,
-        "meeting_url":f"http://localhost:5173/room/{room_id}"
+        "meeting_url":f"{request.base_url}room/{room_id}"
     }
 
 #check backend health 
@@ -103,3 +106,7 @@ async def websocket_endpoint(
             websocket
         )
 
+
+# Keep API and WebSocket routes ahead of the frontend files.
+if dist.is_dir():
+    app.mount("/", StaticFiles(directory=dist), name="frontend")

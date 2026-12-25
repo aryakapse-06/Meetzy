@@ -18,7 +18,7 @@ function Home() {
             setLoading(true);
 
             const response = await fetch(
-                "http://localhost:8000/api/rooms",
+                "/api/rooms",
                 {
                     method: "POST"
                 }
