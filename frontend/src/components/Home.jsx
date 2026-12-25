@@ -1,6 +1,47 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Video, Users, Link as LinkIcon } from "lucide-react";
 
 function Home() {
+
+    const navigate = useNavigate();
+
+    const [loading, setLoading] = useState(false);
+
+
+    async function createMeeting() {
+
+        try {
+
+            setLoading(true);
+
+            const response = await fetch(
+                "http://localhost:8000/api/rooms",
+                {
+                    method: "POST"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not create meeting");
+            }
+
+            const data = await response.json();
+
+            navigate(`/room/${data.room_id}`);
+
+        } catch (error) {
+
+            alert(error.message);
+
+        } finally {
+
+            setLoading(false);
+
+        }
+
+    }
+
 
     return (
 
@@ -39,6 +80,26 @@ function Home() {
                         and connect face to face.
                     </p>
 
+
+                    <div className="meeting-actions">
+
+                        <button
+                            className="create-button"
+                            onClick={createMeeting}
+                            disabled={loading}
+                        >
+
+                            <Video size={20} />
+
+                            {loading
+                                ? "Creating..."
+                                : "Create a meeting"
+                            }
+
+                        </button>
+
+
+                    </div>
 
                 </div>
 
