@@ -312,3 +312,54 @@
     border-radius: 8px;
     margin-bottom: 20px;
 }
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .feature-section {
+        grid-template-columns: 1fr;
+        margin-top: 50px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .video-wrapper,
+    .waiting-card {
+        height: 270px;
+    }
+
+    .meeting-header {
+        padding: 0 15px;
+    }
+
+    .room-info {
+        gap: 6px;
+        font-size: 12px;
+    }
+
+    .room-info button {
+        padding: 8px;
+    }
+
+    .meeting-controls {
+        gap: 10px;
+    }
+
+    .control-button,
+    .leave-button {
+        padding: 12px;
+    }
+
+    .meeting-title h2 {
+        font-size: 20px;
+    }
+
+}
