@@ -1,16 +1,27 @@
-# React + Vite
+﻿# Meetzy frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+See the [project README](../README.md) for installation, starting both services and testing a two-person call.
 
-Currently, two official plugins are available:
+## Where to make changes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| File | Responsibility |
+| --- | --- |
+| [App.jsx](src/App.jsx) | Routes for the home page and `/room/:roomId` |
+| [Home.jsx](src/components/Home.jsx) | Create a meeting or join by ID |
+| [Meeting.jsx](src/components/Meeting.jsx) | Camera, microphone, WebRTC connection, invitation links and call controls |
+| [VideoPlayer.jsx](src/components/VideoPlayer.jsx) | Attach a media stream to a labeled video element |
+| [websocket.js](src/services/websocket.js) | Connect to the room signaling endpoint on the current host |
+| [App.css](src/App.css) | Home page, meeting layout and responsive styles |
+| [vite.config.js](vite.config.js) | Development proxy for HTTP and WebSocket requests |
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Run these from the `frontend` directory after installing dependencies with `npm ci`.
 
-## Expanding the Oxlint configuration
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Vite with live updates. Run FastAPI on port 8002 separately. |
+| `npm run build` | Generate the files in `dist/` that FastAPI serves |
+| `npm run lint` | Check the frontend with Oxlint |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Keep API calls relative to the page origin so the same build works locally and behind an HTTPS proxy.
